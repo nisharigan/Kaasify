@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%}
 html,body{background:var(--bg);color:var(--ink);font:15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior-y:none}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 input,select,textarea{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,select:focus-visible,label:focus-within{outline:3px solid color-mix(in srgb,var(--p) 55%,transparent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,label:not(.amtbox):not(.dp):focus-within{outline:3px solid color-mix(in srgb,var(--p) 55%,transparent);outline-offset:2px}
 svg.i{flex:none;display:block}
 h1,h2,h3{letter-spacing:-.02em}
 #app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
@@ -166,10 +166,17 @@ h1,h2,h3{letter-spacing:-.02em}
 .cls{width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--mut);display:grid;place-items:center;flex:none}.cls:hover{color:var(--ink)}
 .sheet.add{padding:0;display:flex;flex-direction:column;overflow:hidden}
 .sheet.add .hd{padding:14px 18px 12px}.sheet.add .bd{overflow:auto;padding:0 18px 18px;flex:1}
-.big{width:100%;font-size:46px;font-weight:800;text-align:center;border:0;background:none;color:var(--ink);padding:6px 0;letter-spacing:-.03em;outline:none;font-variant-numeric:tabular-nums}
-.big::placeholder{color:var(--mut);opacity:.3}.big.expense{color:var(--r)}.big.income{color:var(--g)}.big.transfer{color:var(--b)}
-.curl{color:var(--mut);font-weight:800;font-size:13px;letter-spacing:.08em}
-.qa{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:2px}.qa button{padding:7px 13px;border-radius:99px;background:var(--pl);color:var(--pd);font-weight:800;font-size:12.5px;position:relative;overflow:hidden}
+.amtbox{display:block;margin-top:16px;padding:14px 18px 16px;border-radius:22px;background:var(--bg);border:1.5px solid var(--line);cursor:text;transition:border-color .2s,box-shadow .2s,background .2s;--tc:var(--r)}
+.amtbox.income{--tc:var(--g)}.amtbox.transfer{--tc:var(--b)}
+.amtbox:focus-within{border-color:var(--tc);background:var(--card);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 14%,transparent);outline:none}
+.amth{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.curp{font-size:12px;letter-spacing:.02em;text-transform:none;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--ink2)}
+.amtr{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.sym{font-size:24px;font-weight:800;color:var(--tc);opacity:.75;flex:none}
+.big{flex:1;min-width:0;width:100%;font-size:40px;line-height:1.15;font-weight:800;border:0;background:none;color:var(--ink);padding:0;letter-spacing:-.03em;outline:none;font-variant-numeric:tabular-nums}
+.big:focus,.big:focus-visible{outline:none}
+.big::placeholder{color:var(--mut);opacity:.35}.big.expense{color:var(--r)}.big.income{color:var(--g)}.big.transfer{color:var(--b)}
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.qa button{padding:9px 4px;text-align:center;border-radius:99px;background:var(--pl);color:var(--pd);font-weight:800;font-size:12.5px;position:relative;overflow:hidden}
 .lb{font-size:12.5px;font-weight:800;color:var(--mut);margin:20px 0 8px;text-transform:uppercase;letter-spacing:.05em}
 .cg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 6px}
 .ct{display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 0;font-size:11.5px;font-weight:600;line-height:1.15;color:var(--mut);text-align:center}
@@ -371,7 +378,7 @@ function overview(){
   seg('rt',[['expense','Expenses','ex'],['income','Income','in']],V.rt,'rt','tt')+
   '<div class="awrap" style="margin-top:12px"><div><div class="ogrid">'+
   '<div class="card wide"><small class="mut" style="font-weight:600">Total '+(xe?'spending':'income')+'</small><div class="row" style="gap:10px;flex-wrap:wrap"><b class="tot" data-cu="'+tot+'">'+money(tot)+'</b>'+chg+'</div><div class="bs">'+bk.map((v,i)=>'<div class="bw" title="'+money(v)+'"><u style="'+(i===hi&&v>0?'':'visibility:hidden')+'">'+short(v)+'</u><i class="'+(i===hi&&v>0?'hi':'')+'" style="height:'+Math.max(v/mx*80,3)+'%;--i:'+i+'"></i></div>').join('')+'</div><div class="axis">'+lab.map(x=>'<span>'+x+'</span>').join('')+'</div>'+
-  (rows.length?'<div class="st3"><div>Daily avg<b>'+money(Math.round(avg))+'</b></div><div>Top category<b>'+esc(rows[0].c.name)+'</b></div><div>Entries<b>'+l.length+'</b></div></div>':'')+'</div>'+
+  (rows.length?'<div class="st3"><div>'+(V.per==='year'?'Monthly avg':'Daily avg')+'<b>'+money(Math.round(avg))+'</b></div><div>Top category<b>'+esc(rows[0].c.name)+'</b></div><div>Entries<b>'+l.length+'</b></div></div>':'')+'</div>'+
   (rows.length?'<div class="card"><div class="row" style="gap:14px"><svg class="dn" width="140" height="140" viewBox="0 0 180 180" style="flex:none"><g transform="rotate(-90 90 90)"><circle r="70" cx="90" cy="90" fill="none" stroke="var(--line)" stroke-width="22"/>'+sgs+'</g><text x="90" y="85" text-anchor="middle" font-size="12" fill="var(--mut)" font-weight="600">'+(xe?'Spent':'Earned')+'</text><text x="90" y="107" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">'+short(tot)+'</text></svg><div style="flex:1;min-width:0">'+rows.slice(0,5).map(x=>'<div class="lg"><i style="background:'+x.c.color+'"></i><span>'+esc(x.c.name)+'</span><b>'+Math.round(x.v/tot*100)+'%</b></div>').join('')+'</div></div></div>':'')+
   (inc||ex?'<div class="card"><h3>Income vs spending</h3><p class="mut" style="font-size:13px;margin:2px 0 12px">'+(inc?(ex<=inc?'You kept '+money(inc-ex)+' this period 🎉':'You overspent by '+money(ex-inc)):'No income logged this period')+'</p><div class="vb"><div style="width:'+sp+'%;background:linear-gradient(90deg,#FF8A3D,#E11D48)">'+(sp>=16?'Spent '+Math.round(sp)+'%':'')+'</div><div style="flex:1;background:linear-gradient(90deg,#2DD4A0,#0E9F6E)">'+(sp<=84&&inc?'Saved '+Math.round(100-sp)+'%':'')+'</div></div></div>':'')+
   '</div></div><div><div class="sh" style="margin-top:20px"><h2>'+(xe?'Where it went':'Where it came from')+'</h2></div>'+(rows.length?rows.map((x,i)=>'<button class="cat" style="--i:'+i+'" data-cd="'+x.id+'"><div class="row"><div class="ico" style="background:'+x.c.color+'22">'+x.c.emoji+'</div><div style="flex:1;min-width:0"><b>'+esc(x.c.name)+'</b><small class="mut" style="display:block">'+Math.round(x.v/tot*100)+'% · '+pl(l.filter(t=>t.cat===x.id).length,'entry','entries')+'</small></div><div class="amt">'+money(x.v)+'</div><span class="mut">'+ic('cr',16)+'</span></div><div class="bar"><i style="width:'+(x.v/tot*100).toFixed(1)+'%;background:'+x.c.color+'"></i></div></button>').join(''):empty('📊','Nothing here yet','Entries for this period will show up as charts.'))+
@@ -431,7 +438,7 @@ function drawEntry(first){const ty=E.type,tr=ty==='transfer',self=tr&&E.mode==='
   const chips=(attr,sel,dis)=>'<div class="acr">'+S.accts.map(a=>'<button type="button" class="'+(sel===a.id?'on':'')+'" data-'+attr+'="'+a.id+'"'+(dis===a.id?' disabled':'')+'>'+aIco(a)+' '+esc(a.name)+' <small style="opacity:.7;font-weight:600">'+short(accBal(a.id))+'</small></button>').join('')+'</div>';
   const lbl=E.edit?'Update':tr?(self?'Transfer':'Send money'):'Save '+ty;
   let h='<div class="ov" id="ov"><div class="sheet add" role="dialog" aria-label="'+(E.edit?'Edit':'New')+' entry" data-entry><div class="hd"><div class="grab"></div><div class="hdr"><div><h2>'+(E.edit?'Edit entry':'New entry')+'</h2>'+(E.edit?'<small>'+fd(E.old.date)+'</small>':'')+'</div><button class="cls" data-close aria-label="Close">'+ic('x',18)+'</button></div>'+seg('et',[['expense',ic('up',15)+'Expense','ex'],['income',ic('down',15)+'Income','in'],['transfer',ic('send',15)+'Transfer','tr']],ty,'et','tt')+'</div><div class="bd">'+
-  '<div style="text-align:center;margin-top:8px"><div class="curl">'+S.cur+'</div><input class="big '+ty+'" id="am" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="Amount in '+S.cur+'"><div class="qa">'+[100,500,1000,5000].map(n=>'<button type="button" data-q="'+n+'">+'+n.toLocaleString('en-US')+'</button>').join('')+'</div></div>';
+  '<label class="amtbox '+ty+'" for="am"><span class="amth"><span>Amount</span><span class="curp">'+esc(curInfo()[2])+' '+S.cur+'</span></span><span class="amtr"><span class="sym">'+esc(curInfo()[3])+'</span><input class="big '+ty+'" id="am" inputmode="decimal" placeholder="0.00" autocomplete="off" aria-label="Amount in '+S.cur+'"></span></label><div class="qa">'+[100,500,1000,5000].map(n=>'<button type="button" data-q="'+n+'">+'+n.toLocaleString('en-US')+'</button>').join('')+'</div>';
   if(tr)h+='<div style="margin-top:18px">'+seg('em',[['person',ic('people',15)+'To someone'],['self',ic('swap',15)+'My accounts']],E.mode,'em')+'</div>';
   h+='<div class="lb">'+(ex?'Paid from':ty==='income'?'Received in':'From account')+'</div>'+chips('ea',E.acct);
   if(self)h+='<div class="lb">To account</div>'+(S.accts.length<2?'<div class="note">You need at least two accounts to move money between them. <button class="lnk" data-an style="color:var(--pd);font-weight:800">Add an account</button></div>':chips('eto',E.to,E.acct));
