@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#9B6CFF">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -258,6 +258,9 @@ body.desk .ph h1{font-size:30px}
 #klock{position:fixed;inset:0;z-index:9999;background:var(--bg);display:grid;place-items:center;padding:24px}#klock form{display:grid;gap:12px;justify-items:center;text-align:center;max-width:280px}#klock .logo{width:84px;height:84px}body.klocked>:not(#klock):not(script){visibility:hidden}
 .kchk{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}.kchk input{width:20px;height:20px;accent-color:var(--p)}.kq{display:flex;flex-wrap:wrap;gap:8px}.kdue{margin-bottom:10px}.kdue small{display:block}.kf{margin:8px 0}.kf summary{font-weight:700;cursor:pointer}select.inp{color:var(--ink);background:var(--bg)}
 #kprint{display:none}@media print{body>*{display:none!important}body>#kprint{display:block!important;color:#000;background:#fff;font-size:12px}#kprint table{width:100%;border-collapse:collapse}#kprint td,#kprint th{border:1px solid #999;padding:4px;text-align:left}}
+/* no zooming on touch devices */
+html{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (pointer:coarse){input:not(.big),select,textarea{font-size:16px!important}}
 </style></head><body>
 <div id="splash"><div class="logo" role="img" aria-label="Kaasify"></div><h1>Kaasify</h1><p>Your money, simplified</p><div class="spb"><i></i></div></div><div id="app"></div><div id="layer"></div><div id="toast"></div>
 <script>
@@ -811,4 +814,9 @@ if(li!==undefined){const tr=s=>{const k=s.trim(),v=T[k];return v?s.replace(k,v[l
 
 lock();render();
 })();
+</script>
+<script>
+/* iPhone Safari ignores the viewport setting, so block pinch and double-tap here too */
+['gesturestart','gesturechange','gestureend','dblclick'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 </script></body></html>
