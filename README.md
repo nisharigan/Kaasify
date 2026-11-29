@@ -1,4 +1,4 @@
-# Spendly – Income & Expense Tracker (LKR)
+# Kaasify – Income & Expense Tracker (LKR)
 
 A mobile-friendly web app (installable PWA) for tracking income and expenses. No backend, no build step. Data is stored in your own browser (localStorage). Use **Profile → Backup & restore** to keep a JSON backup.
 
