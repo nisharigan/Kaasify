@@ -668,7 +668,7 @@ document.addEventListener('click',e=>{
   else if(d.rmp){S.people=S.people.filter(p=>p!==d.rmp);save();peopleSheet();$('#layer .ov').classList.remove('pop')}
   else if('drive' in d)driveSheet();
   else if('sync' in d){if(!S.drive.cid)driveSheet();else sync(true)}
-  else if('dcon' in d){const v=$('#cid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){driveMsg('That doesn\'t look like a Client ID. It ends with .apps.googleusercontent.com','err');$('#cid').focus();return}S.drive.cid=v;S.drive.auto=S.drive.auto!==false;saveLocal();sync(true)}
+  else if('dcon' in d){const v=DRIVE_CLIENT_ID||$('#cid').value.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){driveMsg('That doesn\'t look like a Client ID. It ends with .apps.googleusercontent.com','err');$('#cid').focus();return}S.drive.cid=v;S.drive.auto=S.drive.auto!==false;saveLocal();sync(true)}
   else if('dsync' in d)sync(true);
   else if(d.dforce)sync(true,d.dforce);
   else if('dauto' in d){S.drive.auto=!S.drive.auto;saveLocal();b.classList.toggle('on',S.drive.auto);b.setAttribute('aria-checked',S.drive.auto)}
