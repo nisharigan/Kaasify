@@ -548,7 +548,7 @@ function about(){setLayer('<div class="ov"><div class="sheet about" role="dialog
 /* =================== GOOGLE DRIVE SYNC =================== */
 const DRV={tok:null,exp:0,busy:false,t:null,msg:'',err:0};
 /* Paste your Google OAuth client ID here so users can connect in one tap */
-const DRIVE_CLIENT_ID='';
+const DRIVE_CLIENT_ID='693374203723-mved31224g4nbiv12kt98q4iaa3gejce.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.appdata',FN='spendly-data.json';
 function gis(){return new Promise((res,rej)=>{if(window.google&&google.accounts&&google.accounts.oauth2)return res();const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>res();s.onerror=()=>rej(new Error('Could not load Google sign-in. Check your internet connection.'));document.head.appendChild(s)})}
 function getToken(interactive){return new Promise(async(res,rej)=>{
